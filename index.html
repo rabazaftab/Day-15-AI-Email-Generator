@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Email Generator</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+            ✉️
+        </div>
+
+        <div>
+
+            <h1>
+                AI Email Generator
+            </h1>
+
+            <p>
+                Create professional emails in seconds with AI.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="main-container">
+
+
+        <!-- FORM CARD -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <span class="badge">
+                    AI EMAIL WRITER
+                </span>
+
+                <h2>
+                    Tell us what you need
+                </h2>
+
+                <p>
+                    Provide a few details and let AI write
+                    your email.
+                </p>
+
+            </div>
+
+
+            <form id="emailForm">
+
+
+                <!-- PURPOSE -->
+
+                <div class="form-group">
+
+                    <label for="purpose">
+                        Email Purpose
+                    </label>
+
+                    <input
+                        type="text"
+                        id="purpose"
+                        name="purpose"
+                        placeholder="e.g. Job application, meeting request, leave request..."
+                        maxlength="500"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- RECIPIENT -->
+
+                <div class="form-group">
+
+                    <label for="recipient">
+                        Recipient
+                    </label>
+
+                    <input
+                        type="text"
+                        id="recipient"
+                        name="recipient"
+                        placeholder="e.g. Hiring Manager, Professor, Client..."
+                        maxlength="300"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TONE -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="tone">
+                            Tone
+                        </label>
+
+                        <select
+                            id="tone"
+                            name="tone"
+                        >
+
+                            <option value="Professional">
+                                Professional
+                            </option>
+
+                            <option value="Formal">
+                                Formal
+                            </option>
+
+                            <option value="Friendly">
+                                Friendly
+                            </option>
+
+                            <option value="Polite">
+                                Polite
+                            </option>
+
+                            <option value="Persuasive">
+                                Persuasive
+                            </option>
+
+                            <option value="Concise">
+                                Concise
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- LENGTH -->
+
+                    <div class="form-group">
+
+                        <label for="length">
+                            Email Length
+                        </label>
+
+                        <select
+                            id="length"
+                            name="length"
+                        >
+
+                            <option value="Short">
+                                Short
+                            </option>
+
+                            <option
+                                value="Medium"
+                                selected
+                            >
+                                Medium
+                            </option>
+
+                            <option value="Detailed">
+                                Detailed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KEY POINTS -->
+
+                <div class="form-group">
+
+                    <div class="label-row">
+
+                        <label for="key_points">
+                            Key Points
+                        </label>
+
+                        <span id="pointCount">
+                            0 / 4000
+                        </span>
+
+                    </div>
+
+                    <textarea
+                        id="key_points"
+                        name="key_points"
+                        placeholder="Write the important information you want to include in the email..."
+                        maxlength="4000"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- EXAMPLE -->
+
+                <div class="example-box">
+
+                    <strong>
+                        💡 Example
+                    </strong>
+
+                    <p>
+                        "I completed Microsoft Azure AI Fundamentals,
+                        have built several AI projects, and would
+                        like to apply for an AI internship."
+                    </p>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    id="generateBtn"
+                    class="generate-btn"
+                >
+
+                    <span>
+                        ✨
+                    </span>
+
+                    Generate Email
+
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading hidden"
+        >
+
+            <div class="spinner"></div>
+
+            <h3>
+                Writing your email...
+            </h3>
+
+            <p>
+                AI is preparing a professional response.
+            </p>
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="errorBox"
+            class="error hidden"
+        ></div>
+
+
+        <!-- RESULT -->
+
+        <section
+            id="resultSection"
+            class="card result-card hidden"
+        >
+
+            <div class="result-header">
+
+                <div>
+
+                    <span class="badge">
+                        AI GENERATED
+                    </span>
+
+                    <h2>
+                        Your Email
+                    </h2>
+
+                </div>
+
+                <button
+                    id="regenerateBtn"
+                    class="regenerate-btn"
+                    type="button"
+                >
+                    🔄 Regenerate
+                </button>
+
+            </div>
+
+
+            <!-- SUBJECT -->
+
+            <div class="email-field">
+
+                <div class="field-header">
+
+                    <label>
+                        Subject
+                    </label>
+
+                    <button
+                        class="copy-field"
+                        data-copy="subject"
+                        type="button"
+                    >
+                        📋 Copy
+                    </button>
+
+                </div>
+
+                <div
+                    id="subjectOutput"
+                    class="subject-output"
+                ></div>
+
+            </div>
+
+
+            <!-- BODY -->
+
+            <div class="email-field">
+
+                <div class="field-header">
+
+                    <label>
+                        Email Body
+                    </label>
+
+                    <button
+                        class="copy-field"
+                        data-copy="body"
+                        type="button"
+                    >
+                        📋 Copy
+                    </button>
+
+                </div>
+
+                <div
+                    id="bodyOutput"
+                    class="body-output"
+                ></div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="result-actions">
+
+                <button
+                    id="copyAllBtn"
+                    class="secondary-btn"
+                    type="button"
+                >
+                    📋 Copy Entire Email
+                </button>
+
+                <button
+                    id="newEmailBtn"
+                    class="generate-btn small"
+                    type="button"
+                >
+                    ✨ Create New Email
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Powered by Python • FastAPI • OpenRouter • Anthropic Claude
+        </p>
+
+        <p>
+            Day 15 • 30 Days AI Project Challenge
+        </p>
+
+    </footer>
+
+
+</div>
+
+
+<script src="/static/script.js"></script>
+
+</body>
+
+</html>
